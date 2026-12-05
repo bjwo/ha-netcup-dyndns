@@ -1,5 +1,12 @@
 # Changelog
 
+## 7.0.2.0
+
+Security: the Docker image is rebuilt on PHP 8.6.0, which includes the fixes from the PHP security releases of November 19, 2026 (PHP 8.5.13 / 8.4.28 / 8.3.37 / 8.2.36). This container only runs PHP from the command line. It doesn't serve HTTP requests or use PHP-FPM/CGI, sessions, SOAP, DOM, Phar or PHP's HTTP stream wrappers (all HTTP traffic goes through cURL), so none of the fixed vulnerabilities is known to be exploitable here. Updating is still recommended.
+
+- The image now runs PHP 8.6 (previously 8.5). Upstream's PHP 8.6 image is a thread-safe (ZTS) build and no longer includes the mbstring extension. The script uses neither, so no configuration changes are needed.
+- No changes to the update script itself. If you don't use Docker, you don't need to do anything for this release (just keep your system's PHP up to date as usual).
+
 ## 7.0.1.0
 
 Security: the Docker image is rebuilt on PHP 8.5.12, which fixes the "php2shell" vulnerabilities (CVE-2026-109618, CVE-2026-109619). This container only runs PHP from the command line and doesn't serve HTTP requests, which the published attacks rely on, so the practical risk was low. Updating is still recommended. (#45)
